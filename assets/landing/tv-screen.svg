@@ -1,0 +1,8 @@
+<svg width="668" height="555" viewBox="0 0 668 555" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="g" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#8a8a8a"/><stop offset="1" stop-color="#2b2b2b"/></radialGradient></defs>
+  <rect width="668" height="555" fill="url(#g)"/>
+  <rect y="70" width="668" height="60" fill="#1d1d1d" opacity=".55"/>
+  <rect y="130" width="668" height="90" fill="#9a9a9a" opacity=".35"/>
+  <circle cx="334" cy="250" r="92" fill="#cfcfcf" opacity=".55"/>
+  <path d="M150 555c20-120 100-190 184-190s164 70 184 190z" fill="#1a1a1a" opacity=".8"/>
+</svg>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title, description and theme colour are set from src/data.js at runtime. -->
+    <title>Adrian Maulana</title>
+    <meta name="description" content="" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        html.page-transition-pending .page-shell,
+        html.page-transition-pending .side-nav { opacity: 0; }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("page-transition-pending");
+      setTimeout(function () { document.documentElement.classList.remove("page-transition-pending"); }, 1800);
+      // Hover-cold guard: the element under the cursor at first paint does not start in hover
+      // state until the pointer moves more than 12px (or is pressed).
+      (function () {
+        var root = document.documentElement, fx = -1, fy = -1;
+        root.classList.add("hover-cold");
+        function arm() {
+          root.classList.remove("hover-cold");
+          removeEventListener("pointermove", move);
+          removeEventListener("pointerdown", arm);
+        }
+        function move(e) {
+          if (fx < 0) { fx = e.clientX; fy = e.clientY; return; }
+          if (Math.abs(e.clientX - fx) + Math.abs(e.clientY - fy) > 12) arm();
+        }
+        addEventListener("pointermove", move, { passive: true });
+        addEventListener("pointerdown", arm, { passive: true });
+      })();
+    </script>
+    <!-- Opt in before any script runs, so dock navigations get a view transition. -->
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" src="/src/landing/main.js"></script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,14 @@
+<svg width="720" height="598.57" viewBox="0 0 720 598.57" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".12" stop-color="#050505"/><stop offset=".85" stop-color="#080808"/><stop offset="1" stop-color="#262626"/></linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".25" stop-color="#1a1a1a"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+    <mask id="hole"><rect width="720" height="598.57" fill="#fff"/><rect x="54" y="70" width="610" height="478" rx="66" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#hole)">
+    <path d="M64 6Q360-6 656 6Q714 10 716 72L712 516Q708 592 638 594Q360 602 82 594Q12 592 8 516L4 72Q6 10 64 6Z" fill="url(#bz)"/>
+    <path d="M70 12Q360 2 650 12" fill="none" stroke="url(#gloss)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="47" y="63" width="624" height="492" rx="73" fill="none" stroke="url(#lip)" stroke-width="14"/>
+    <rect x="40" y="56" width="638" height="506" rx="80" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5"/>
+  </g>
+</svg>
