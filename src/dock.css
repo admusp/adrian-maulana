@@ -16,6 +16,7 @@
 .dock__link {
   display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
   border-radius: 9999px; color: #0a0a0a; transition: background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent; /* mobile browsers flash a blue box on tap */
 }
 .dock__link svg { width: 16px; height: 16px; }
 .dock__link:focus-visible { outline: none; box-shadow: 0 0 0 1px #a3a3a3; }
