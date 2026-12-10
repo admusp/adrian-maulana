@@ -73,9 +73,9 @@ function dockMarkup() {
 const edges = () =>
   `<div class="edge edge--top" aria-hidden="true">${"<i></i>".repeat(4)}</div><div class="edge edge--bottom" aria-hidden="true">${"<i></i>".repeat(4)}</div>`;
 
-// Hover magnification: 40px icons grow to 60px within 140px of the cursor.
+// Magnification: 40px icons grow to 60px within 140px of the cursor, or of a finger on touch screens.
 function magnify(bar) {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || reduced.matches) return;
+  if (reduced.matches) return;
   const items = [...bar.querySelectorAll(".dock__item")];
   const size = items.map(() => 40);
   let mouseX = Infinity, raf = 0;
@@ -94,8 +94,18 @@ function magnify(bar) {
     if (moving) raf = requestAnimationFrame(frame);
   };
   const kick = () => (raf ||= requestAnimationFrame(frame));
-  bar.addEventListener("pointermove", (e) => { mouseX = e.clientX; kick(); });
-  bar.addEventListener("pointerleave", () => { mouseX = Infinity; kick(); });
+  let release = 0;
+  const point = (e) => { clearTimeout(release); mouseX = e.clientX; kick(); };
+  const leave = (e) => {
+    // A tap has no hover, so hold the swell briefly before it settles back.
+    clearTimeout(release);
+    release = setTimeout(() => { mouseX = Infinity; kick(); }, e.pointerType === "mouse" ? 0 : 280);
+  };
+  bar.addEventListener("pointerdown", point);
+  bar.addEventListener("pointermove", point);
+  bar.addEventListener("pointerleave", leave);
+  bar.addEventListener("pointerup", (e) => e.pointerType !== "mouse" && leave(e));
+  bar.addEventListener("pointercancel", leave);
 }
 
 // Same-page anchors scroll smoothly; other pages fade out with a blur, then load.
