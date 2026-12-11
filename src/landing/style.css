@@ -74,7 +74,7 @@ body[data-page-transition-direction="back"] { --page-nav-enter-x: -5px; }
   background: var(--page-bg); margin-inline: auto; position: relative; overflow: hidden;
 }
 .pre-footer-shell__inner { width: calc(100% + (var(--page-content-side-clip) * 2)); margin-left: calc(var(--page-content-side-clip) * -1); }
-.section-anchor:not(.hero) { scroll-margin-top: 72px; }
+.section-anchor:not(.hero), #profile { scroll-margin-top: 72px; }
 
 /* ── Side nav ───────────────────────────────────────────────────────────── */
 .side-nav {

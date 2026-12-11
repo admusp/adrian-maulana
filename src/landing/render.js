@@ -177,7 +177,7 @@ export function render() {
         ${editorial()}
         <section class="profile-note">
           ${tv()}
-          <p class="profile-note__paragraph">${site.profileNote.map(line).join("")}</p>
+          <p class="profile-note__paragraph" id="profile">${site.profileNote.map(line).join("")}</p>
         </section>
       </div>
       <div class="pre-footer-shell"><div class="pre-footer-shell__inner">

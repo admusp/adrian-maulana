@@ -30,7 +30,7 @@ export const site = {
     groups: [
       [
         { label: "Home", icon: "home", href: "/" },
-        { label: "Profile", icon: "profile", href: "/#work" },
+        { label: "Profile", icon: "profile", href: "/#profile" },
         { label: "Gallery", icon: "gallery", href: "/photography/" },
       ],
       [
